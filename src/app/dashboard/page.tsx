@@ -6,7 +6,11 @@ import {
   Layers, 
   History,
   TrendingUp,
-  ArrowUpRight
+  ArrowUpRight,
+  Package,
+  Receipt,
+  FileText,
+  Users
 } from "lucide-react";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
