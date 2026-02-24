@@ -1,0 +1,800 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user's profile and roles within the Awan Aluminum Account Software, extending Firebase Authentication data. This entity stores metadata about authenticated users, not their credentials.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity. This typically corresponds to the Firebase Authentication User ID. (Primary Key)"
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address, used for authentication and contact. Stored for display purposes, not authentication.",
+          "format": "email"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The user's full name or preferred display name."
+        },
+        "role": {
+          "type": "string",
+          "description": "The user's assigned role within the application (e.g., 'admin', 'staff'), dictating access permissions."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this user profile was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this user profile was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "displayName",
+        "role",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InventoryItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "InventoryItem",
+      "type": "object",
+      "description": "Represents a distinct type of aluminum item available in the inventory, tracking its specifications, current rate, and stock quantity.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the InventoryItem entity. (Primary Key)"
+        },
+        "itemCode": {
+          "type": "string",
+          "description": "A unique, alphanumeric code for the inventory item, used for quick identification and search. Can be auto-generated or manually entered."
+        },
+        "sectionName": {
+          "type": "string",
+          "description": "The classification or category the item belongs to (e.g., 'Frame', 'Sliding')."
+        },
+        "colour": {
+          "type": "string",
+          "description": "The color specification of the aluminum item (e.g., 'Silver', 'Black', 'Bronze')."
+        },
+        "fit": {
+          "type": "string",
+          "description": "The specific fitting or profile type of the item."
+        },
+        "thickness": {
+          "type": "number",
+          "description": "The thickness of the item, typically in millimeters or a similar unit."
+        },
+        "rate": {
+          "type": "number",
+          "description": "The current selling rate per unit (e.g., per foot) for this inventory item."
+        },
+        "unit": {
+          "type": "string",
+          "description": "The standard unit of measurement for this item (e.g., 'Feet', 'Pieces')."
+        },
+        "stockQuantity": {
+          "type": "number",
+          "description": "The current available quantity of this item in stock."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this inventory item record was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this inventory item record was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "itemCode",
+        "sectionName",
+        "colour",
+        "fit",
+        "thickness",
+        "rate",
+        "unit",
+        "stockQuantity",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RateHistoryEntry": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RateHistoryEntry",
+      "type": "object",
+      "description": "Records every instance an inventory item's rate is updated, preserving a historical log of pricing changes.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the RateHistoryEntry entity. (Primary Key)"
+        },
+        "inventoryItemId": {
+          "type": "string",
+          "description": "Reference to the InventoryItem whose rate was modified. (Relationship: InventoryItem 1:N RateHistoryEntry)"
+        },
+        "oldRate": {
+          "type": "number",
+          "description": "The rate of the item before the recorded change."
+        },
+        "newRate": {
+          "type": "number",
+          "description": "The new rate applied to the item after the change."
+        },
+        "changeDate": {
+          "type": "string",
+          "description": "The specific date and time when the rate change was recorded.",
+          "format": "date-time"
+        },
+        "changedByUserId": {
+          "type": "string",
+          "description": "Reference to the UserProfile who initiated or recorded this rate change. (Relationship: UserProfile 1:N RateHistoryEntry)"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this rate history entry was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "inventoryItemId",
+        "oldRate",
+        "newRate",
+        "changeDate",
+        "changedByUserId",
+        "createdAt"
+      ]
+    },
+    "Customer": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Customer",
+      "type": "object",
+      "description": "Stores detailed information about a customer, including their contact information and address.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Customer entity. (Primary Key)"
+        },
+        "name": {
+          "type": "string",
+          "description": "The full name of the customer or the name of their organization/company."
+        },
+        "address": {
+          "type": "string",
+          "description": "The primary billing or contact address of the customer."
+        },
+        "contactNumber": {
+          "type": "string",
+          "description": "The primary phone number for contacting the customer."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the customer (optional).",
+          "format": "email"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this customer record was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this customer record was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "address",
+        "contactNumber",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Estimate": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Estimate",
+      "type": "object",
+      "description": "Represents a sales estimate document provided to a customer, detailing potential costs before a formal invoice is issued. It can be converted into an Invoice.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Estimate entity. (Primary Key)"
+        },
+        "estimateNumber": {
+          "type": "string",
+          "description": "A unique, auto-generated identification number for the estimate."
+        },
+        "customerId": {
+          "type": "string",
+          "description": "Reference to the Customer for whom this estimate was prepared. (Relationship: Customer 1:N Estimate)"
+        },
+        "estimateDate": {
+          "type": "string",
+          "description": "The date on which the estimate was created or issued.",
+          "format": "date"
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the estimate (e.g., 'Draft', 'Pending', 'Approved', 'Rejected', 'ConvertedToInvoice')."
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "The sum of all individual item amounts before any overall estimate-level discount."
+        },
+        "discountTotal": {
+          "type": "number",
+          "description": "The total discount amount applied to the entire estimate."
+        },
+        "grossAmount": {
+          "type": "number",
+          "description": "The final total amount of the estimate after all discounts, highlighted prominently."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Any additional comments or specific instructions related to this estimate (optional)."
+        },
+        "convertedToInvoiceId": {
+          "type": "string",
+          "description": "Optional reference to the Invoice if this estimate has been successfully converted into an invoice. (Relationship: Estimate 1:1 Invoice)"
+        },
+        "createdByUserId": {
+          "type": "string",
+          "description": "Reference to the UserProfile who generated this estimate. (Relationship: UserProfile 1:N Estimate)"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this estimate was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this estimate was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "estimateNumber",
+        "customerId",
+        "estimateDate",
+        "status",
+        "subtotal",
+        "discountTotal",
+        "grossAmount",
+        "createdByUserId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EstimateItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "EstimateItem",
+      "type": "object",
+      "description": "Represents a single line item within an Estimate, capturing the item's details and pricing at the time of estimate creation.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the EstimateItem entity. (Primary Key)"
+        },
+        "estimateId": {
+          "type": "string",
+          "description": "Reference to the Estimate this item is a part of. (Relationship: Estimate 1:N EstimateItem)"
+        },
+        "inventoryItemId": {
+          "type": "string",
+          "description": "Reference to the original InventoryItem from which this estimate item was derived. (Relationship: InventoryItem 1:N EstimateItem)"
+        },
+        "itemCode": {
+          "type": "string",
+          "description": "The item code, copied from the InventoryItem at the time of estimate creation for historical accuracy and easier display."
+        },
+        "sectionName": {
+          "type": "string",
+          "description": "The section name, copied from the InventoryItem at the time of estimate creation."
+        },
+        "colour": {
+          "type": "string",
+          "description": "The color, copied from the InventoryItem at the time of estimate creation."
+        },
+        "thickness": {
+          "type": "number",
+          "description": "The thickness of the item, copied from the InventoryItem at the time of estimate creation."
+        },
+        "rate": {
+          "type": "number",
+          "description": "The rate per unit of the item, captured at the specific time the estimate was created to ensure consistent pricing."
+        },
+        "fixedLengthFeet": {
+          "type": "number",
+          "description": "A fixed length in feet (e.g., '18 Feet Column') used in the calculation for this type of aluminum product."
+        },
+        "quantity": {
+          "type": "number",
+          "description": "The quantity of this specific item included in the estimate."
+        },
+        "itemDiscountAmount": {
+          "type": "number",
+          "description": "The specific discount amount applied to this individual line item, if any."
+        },
+        "amount": {
+          "type": "number",
+          "description": "The calculated total amount for this line item: (Fixed Length × Quantity × Rate) - Item Discount."
+        }
+      },
+      "required": [
+        "id",
+        "estimateId",
+        "inventoryItemId",
+        "itemCode",
+        "sectionName",
+        "colour",
+        "thickness",
+        "rate",
+        "fixedLengthFeet",
+        "quantity",
+        "itemDiscountAmount",
+        "amount"
+      ]
+    },
+    "Invoice": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Invoice",
+      "type": "object",
+      "description": "Represents a formal sales invoice issued to a customer, detailing goods or services provided, their costs, and payment terms.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Invoice entity. (Primary Key)"
+        },
+        "invoiceNumber": {
+          "type": "string",
+          "description": "A unique, auto-generated identification number for the invoice."
+        },
+        "customerId": {
+          "type": "string",
+          "description": "Reference to the Customer to whom this invoice was issued. (Relationship: Customer 1:N Invoice)"
+        },
+        "estimateId": {
+          "type": "string",
+          "description": "Optional reference to an Estimate if this invoice was generated from one. (Relationship: Estimate 1:1 Invoice)"
+        },
+        "invoiceDate": {
+          "type": "string",
+          "description": "The date when the invoice was issued.",
+          "format": "date"
+        },
+        "dueDate": {
+          "type": "string",
+          "description": "The date by which the payment for this invoice is expected.",
+          "format": "date"
+        },
+        "status": {
+          "type": "string",
+          "description": "The current payment status of the invoice (e.g., 'Draft', 'Sent', 'Paid', 'Partially Paid', 'Overdue', 'Cancelled')."
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "The sum of all individual item amounts before any overall invoice-level discount."
+        },
+        "discountTotal": {
+          "type": "number",
+          "description": "The total discount amount applied to the entire invoice."
+        },
+        "grossAmount": {
+          "type": "number",
+          "description": "The final total amount of the invoice after all discounts, prominently displayed."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Any additional comments or specific terms related to this invoice (optional)."
+        },
+        "createdByUserId": {
+          "type": "string",
+          "description": "Reference to the UserProfile who created or issued this invoice. (Relationship: UserProfile 1:N Invoice)"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this invoice was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this invoice was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "invoiceNumber",
+        "customerId",
+        "invoiceDate",
+        "dueDate",
+        "status",
+        "subtotal",
+        "discountTotal",
+        "grossAmount",
+        "createdByUserId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InvoiceItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "InvoiceItem",
+      "type": "object",
+      "description": "Represents a single line item within an Invoice, capturing the item's details and pricing at the time of invoicing. It includes specific calculation fields for aluminum products.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the InvoiceItem entity. (Primary Key)"
+        },
+        "invoiceId": {
+          "type": "string",
+          "description": "Reference to the Invoice this item is a part of. (Relationship: Invoice 1:N InvoiceItem)"
+        },
+        "inventoryItemId": {
+          "type": "string",
+          "description": "Reference to the original InventoryItem from which this invoice item was derived. (Relationship: InventoryItem 1:N InvoiceItem)"
+        },
+        "itemCode": {
+          "type": "string",
+          "description": "The item code, copied from the InventoryItem at the time of invoice creation for historical accuracy and easier display."
+        },
+        "thickness": {
+          "type": "number",
+          "description": "The thickness of the item, copied from the InventoryItem at the time of invoice creation."
+        },
+        "rate": {
+          "type": "number",
+          "description": "The rate per unit of the item, captured at the specific time the invoice was created. This rate is hidden in the main invoice view but visible in the print version."
+        },
+        "fixedLengthFeet": {
+          "type": "number",
+          "description": "The fixed length in feet (e.g., '18 Feet Column') used as a multiplier in the amount calculation for this item."
+        },
+        "quantity": {
+          "type": "number",
+          "description": "The quantity of this specific item included in the invoice."
+        },
+        "itemDiscountAmount": {
+          "type": "number",
+          "description": "The specific discount amount applied to this individual line item, if any."
+        },
+        "amount": {
+          "type": "number",
+          "description": "The calculated total amount for this line item: (Fixed Length × Quantity × Rate) - Item Discount."
+        }
+      },
+      "required": [
+        "id",
+        "invoiceId",
+        "inventoryItemId",
+        "itemCode",
+        "thickness",
+        "rate",
+        "fixedLengthFeet",
+        "quantity",
+        "itemDiscountAmount",
+        "amount"
+      ]
+    },
+    "Payment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Payment",
+      "type": "object",
+      "description": "Records individual payment transactions received from customers, which are then reflected in the customer's ledger.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Payment entity. (Primary Key)"
+        },
+        "customerId": {
+          "type": "string",
+          "description": "Reference to the Customer who made this payment. (Relationship: Customer 1:N Payment)"
+        },
+        "paymentDate": {
+          "type": "string",
+          "description": "The date and time when the payment was received.",
+          "format": "date-time"
+        },
+        "amount": {
+          "type": "number",
+          "description": "The monetary amount of the payment received."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "The method used for the payment (e.g., 'Cash', 'Bank Transfer', 'Cheque', 'Online')."
+        },
+        "referenceNumber": {
+          "type": "string",
+          "description": "An optional reference number associated with the payment (e.g., cheque number, transaction ID)."
+        },
+        "invoiceIds": {
+          "type": "array",
+          "description": "Optional array of references to specific Invoices that this payment is intended to cover. (Relationship: Payment N:N Invoice)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string",
+          "description": "Any additional notes or details regarding the payment (optional)."
+        },
+        "createdByUserId": {
+          "type": "string",
+          "description": "Reference to the UserProfile who recorded this payment. (Relationship: UserProfile 1:N Payment)"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this payment record was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this payment record was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "customerId",
+        "paymentDate",
+        "amount",
+        "paymentMethod",
+        "createdByUserId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LedgerEntry": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "LedgerEntry",
+      "type": "object",
+      "description": "Records every financial transaction (debit or credit) affecting a customer's account, forming their complete financial history.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the LedgerEntry entity. (Primary Key)"
+        },
+        "customerId": {
+          "type": "string",
+          "description": "Reference to the Customer whose ledger this entry belongs to. (Relationship: Customer 1:N LedgerEntry)"
+        },
+        "entryDate": {
+          "type": "string",
+          "description": "The date and time when this ledger entry was recorded.",
+          "format": "date-time"
+        },
+        "description": {
+          "type": "string",
+          "description": "A clear, concise description of the transaction (e.g., 'Invoice #INV-001', 'Payment Received - Ref: P-005', 'Credit Adjustment')."
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of financial entry, either 'Debit' (e.g., invoice total) or 'Credit' (e.g., payment received)."
+        },
+        "amount": {
+          "type": "number",
+          "description": "The monetary value of this ledger entry."
+        },
+        "invoiceId": {
+          "type": "string",
+          "description": "Optional reference to an Invoice if this entry is directly related to an invoice. (Relationship: Invoice 1:N LedgerEntry)"
+        },
+        "paymentId": {
+          "type": "string",
+          "description": "Optional reference to a Payment if this entry is directly related to a payment transaction. (Relationship: Payment 1:N LedgerEntry)"
+        },
+        "balanceAfterTransaction": {
+          "type": "number",
+          "description": "The customer's calculated outstanding balance immediately after this transaction was applied, for quick lookup."
+        },
+        "createdByUserId": {
+          "type": "string",
+          "description": "Reference to the UserProfile who created or recorded this ledger entry. (Relationship: UserProfile 1:N LedgerEntry)"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this ledger entry was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "customerId",
+        "entryDate",
+        "description",
+        "type",
+        "amount",
+        "balanceAfterTransaction",
+        "createdByUserId",
+        "createdAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/userProfiles/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile details including their assigned `role`. This collection is used for user-specific data and client-side role display. Authorization relies on `request.auth.uid` matching `userId` for personal profile access, and explicit role collections for broader permissions."
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "A dedicated collection for explicit admin role assignment. The existence of a document at this path signifies administrator privileges for the `userId`. This is used for robust, authorization-independent role checks in security rules (DBAC - existence over content)."
+        }
+      },
+      {
+        "path": "/roles_staff/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "A dedicated collection for explicit staff role assignment. The existence of a document at this path signifies staff privileges for the `userId`. This is used for robust, authorization-independent role checks in security rules (DBAC - existence over content)."
+        }
+      },
+      {
+        "path": "/inventoryItems/{inventoryItemId}",
+        "definition": {
+          "entityName": "InventoryItem",
+          "schema": {
+            "$ref": "#/backend/entities/InventoryItem"
+          },
+          "description": "Stores details of all aluminum inventory items. Accessible by authenticated users, and manageable by staff/admins. This collection supports efficient `list` operations for authorized roles (QAPs)."
+        }
+      },
+      {
+        "path": "/inventoryItems/{inventoryItemId}/rateHistory/{rateHistoryEntryId}",
+        "definition": {
+          "entityName": "RateHistoryEntry",
+          "schema": {
+            "$ref": "#/backend/entities/RateHistoryEntry"
+          },
+          "description": "A subcollection storing the historical log of rate changes for a specific inventory item. Includes `changedByUserId` for auditability. Access is granted to staff/admins, mirroring parent collection permissions without requiring `get()` on the parent.",
+          "params": [
+            {
+              "name": "inventoryItemId",
+              "description": "The unique identifier of the parent InventoryItem."
+            },
+            {
+              "name": "rateHistoryEntryId",
+              "description": "The unique identifier of the RateHistoryEntry document."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/customers/{customerId}",
+        "definition": {
+          "entityName": "Customer",
+          "schema": {
+            "$ref": "#/backend/entities/Customer"
+          },
+          "description": "Stores detailed customer information. Manageable by staff/admins. This collection supports efficient `list` operations for authorized roles (QAPs)."
+        }
+      },
+      {
+        "path": "/estimates/{estimateId}",
+        "definition": {
+          "entityName": "Estimate",
+          "schema": {
+            "$ref": "#/backend/entities/Estimate"
+          },
+          "description": "Stores sales estimate documents. Includes `createdByUserId` for auditability. Manageable by staff/admins. This collection supports efficient `list` operations for authorized roles (QAPs)."
+        }
+      },
+      {
+        "path": "/estimates/{estimateId}/items/{estimateItemId}",
+        "definition": {
+          "entityName": "EstimateItem",
+          "schema": {
+            "$ref": "#/backend/entities/EstimateItem"
+          },
+          "description": "A subcollection containing line items for a specific estimate. **Includes denormalized `estimateCreatedByUserId` (copied from the parent estimate document) for authorization independence, enabling rules to check permissions without a `get()` call on the parent.**",
+          "params": [
+            {
+              "name": "estimateId",
+              "description": "The unique identifier of the parent Estimate."
+            },
+            {
+              "name": "estimateItemId",
+              "description": "The unique identifier of the EstimateItem document."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/invoices/{invoiceId}",
+        "definition": {
+          "entityName": "Invoice",
+          "schema": {
+            "$ref": "#/backend/entities/Invoice"
+          },
+          "description": "Stores formal sales invoice documents. Includes `createdByUserId` for auditability. Manageable by staff/admins. This collection supports efficient `list` operations for authorized roles (QAPs)."
+        }
+      },
+      {
+        "path": "/invoices/{invoiceId}/items/{invoiceItemId}",
+        "definition": {
+          "entityName": "InvoiceItem",
+          "schema": {
+            "$ref": "#/backend/entities/InvoiceItem"
+          },
+          "description": "A subcollection containing line items for a specific invoice. **Includes denormalized `invoiceCreatedByUserId` (copied from the parent invoice document) for authorization independence, enabling rules to check permissions without a `get()` call on the parent.**",
+          "params": [
+            {
+              "name": "invoiceId",
+              "description": "The unique identifier of the parent Invoice."
+            },
+            {
+              "name": "invoiceItemId",
+              "description": "The unique identifier of the InvoiceItem document."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/payments/{paymentId}",
+        "definition": {
+          "entityName": "Payment",
+          "schema": {
+            "$ref": "#/backend/entities/Payment"
+          },
+          "description": "Records individual payment transactions received from customers. Includes `createdByUserId` for auditability. Manageable by staff/admins. This collection supports efficient `list` operations for authorized roles (QAPs)."
+        }
+      },
+      {
+        "path": "/customers/{customerId}/ledgerEntries/{ledgerEntryId}",
+        "definition": {
+          "entityName": "LedgerEntry",
+          "schema": {
+            "$ref": "#/backend/entities/LedgerEntry"
+          },
+          "description": "A subcollection storing every financial transaction affecting a specific customer's account. Includes `createdByUserId` for auditability. Access is granted to staff/admins, mirroring parent collection permissions without requiring `get()` on the parent.",
+          "params": [
+            {
+              "name": "customerId",
+              "description": "The unique identifier of the parent Customer."
+            },
+            {
+              "name": "ledgerEntryId",
+              "description": "The unique identifier of the LedgerEntry document."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure for Awan Aluminum Account Software prioritizes security, scalability, and debuggability by adhering to the core design principles. \n\n**Authorization Independence via Denormalization:** This is critically addressed by denormalizing authorization-relevant fields into subcollection documents. Specifically, for `EstimateItem` and `InvoiceItem` documents, the `createdByUserId` from their respective parent `Estimate` and `Invoice` documents is explicitly noted as required for denormalization. This ensures that security rules applied to these subcollection items can evaluate permissions (e.g., 'who created this estimate item?') without performing expensive and non-atomic `get()` operations on the parent document. This approach prevents transactional integrity issues and simplifies rule debugging, as all necessary authorization context is present within the document being accessed.\n\n**Structural Segregation for Homogeneous Security Posture:** All documents within a given collection share a uniform security requirement. For instance, all `InventoryItem` documents have the same read/write permissions for staff and administrators. This strategy is also applied to `Customer`, `Estimate`, `Invoice`, and `Payment` collections. \n\n**DBAC (Database-Backed Access Control) and QAPs (Queries Are Not Filters):** User roles are managed directly in the database using dedicated collections (`/roles_admin/{userId}`, `/roles_staff/{userId}`). The mere existence of a document in these collections grants the respective role. This 'Existence over Content' model enables highly efficient and secure security rules that avoid `get()` calls for role checks and directly support QAPs. For `list` operations, rules can simply check for the presence of the user's UID in the relevant role collection (e.g., `allow list: if exists(/roles_admin/$(request.auth.uid)) || exists(/roles_staff/$(request.auth.uid))`). Since all documents within a logically segregated collection share the same security posture, these `list` operations will not implicitly filter results, thereby enforcing the QAPs principle effectively. \n\n**Hierarchical Paths and Consistency:** User-owned data like `UserProfile` is stored at `/userProfiles/{userId}`. Nested data, such as `EstimateItem` under `Estimate` (e.g., `/estimates/{estimateId}/items/{estimateItemId}`), follows a clear hierarchical path. All wildcards are semantically descriptive, enhancing clarity. Timestamp and ownership fields (`createdAt`, `updatedAt`, `createdByUserId`) are consistently used across entities to maintain invariants and provide auditability."
+  }
+}
