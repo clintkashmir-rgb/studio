@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "dashboard-hero",
+      "description": "Professional aluminum profiles in a modern warehouse setting",
+      "imageUrl": "https://images.unsplash.com/photo-1571165233107-f21e8349ffb0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxhbHVtaW51bSUyMHByb2ZpbGVzfGVufDB8fHx8MTc3MTkxNjkzNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "aluminum profiles"
+    },
+    {
+      "id": "auth-bg",
+      "description": "Abstract metallic texture with soft lighting",
+      "imageUrl": "https://images.unsplash.com/photo-1608157637292-78780d5560d1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtZXRhbGxpYyUyMHRleHR1cmV8ZW58MHx8fHwxNzcxOTE2OTM2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "metallic texture"
+    }
+  ]
 }
